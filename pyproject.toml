@@ -1,0 +1,56 @@
+[project]
+name = "kb-assistant"
+version = "0.1.0"
+description = "Permission-aware knowledge assistant"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "anthropic",
+    "en-core-web-sm",
+    "fastapi",
+    "fastembed",
+    "presidio-analyzer",
+    "pydantic",
+    "python-dotenv",
+    "pyyaml",
+    "qdrant-client",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = [
+    "httpx",
+    "httpx2>=2.16.2",
+    "pyright>=1.1.414",
+    "pytest",
+    "ruff",
+]
+
+[tool.uv]
+required-version = ">=0.11.7"
+
+[tool.uv.sources]
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pyright]
+include = ["app", "eval", "tests"]
+typeCheckingMode = "standard"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+filterwarnings = [
+    # In-memory Qdrant ignores keyword payload indexes; the server uses them.
+    "ignore:Payload indexes have no effect in the local Qdrant:UserWarning",
+]
+markers = [
+    "unit: fast tests with no network and no containers",
+    "e2e: end-to-end tests with real embeddings and in-memory Qdrant",
+]

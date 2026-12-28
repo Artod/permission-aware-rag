@@ -1,0 +1,15 @@
+# The organisation's own contact points. They are not personal data, so every role may see them.
+# A phone, an address or an email that is not listed here is treated as personal (fail closed).
+# Restart the service after a change.
+
+work_email_domain: "alim.example"
+
+office_phones:
+  - "+1 (514) 555-0140"
+  - "+1 (415) 555-0188"
+  - "+1 (514) 555-0199"
+  - "+1 (514) 555-0207"
+
+office_streets:
+  - "250 Rue Sherbrooke Ouest"
+  - "185 Berry Street"

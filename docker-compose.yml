@@ -1,0 +1,43 @@
+name: kb-assistant
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.2-unprivileged
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    # No published port and no volume: only the app reaches it, and the index is rebuilt at start.
+    healthcheck:
+      test: ["CMD", "bash", "-c", ":> /dev/tcp/127.0.0.1/6333"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  app:
+    build: .
+    pull_policy: build
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      # The service reads `.env` itself at every start, so `docker compose restart` picks up a
+      # changed key or model. The project folder is mounted read-only for that one file.
+      ENV_FILE: /app/host/.env
+    volumes:
+      - .:/app/host:ro
+      - ./data:/app/data:ro
+      - audit:/var/lib/kb/audit
+    read_only: true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      start_period: 90s
+      retries: 20
+
+volumes:
+  audit: {}

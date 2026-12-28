@@ -1,0 +1,59 @@
+# Retrieval check, run by eval/scorecard.py.
+# in_corpus: one expected document, which must be among the documents given to the model (hit@k).
+# aggregate: questions that need several documents; the scorecard reports the share found (recall).
+# out_of_corpus: nothing in the corpus answers these; their best scores show what the floor trims.
+
+in_corpus:
+  - {role: engineering, expected: DOC-0058, question: "What does RFC-0044 propose?"}
+  - {role: engineering, expected: DOC-0051, question: "What caused aliM-INC-2025-014?"}
+  - {role: hr, expected: DOC-0042, question: "Show the HRIS record HX-00012."}
+  - {role: employee, expected: DOC-0022, question: "Who is Diego Alvarez?"}
+  - {role: employee, expected: DOC-0022, question: "Who is Lea Dubois?"}
+  - {role: employee, expected: DOC-0024, question: "Who is Kenji Watanabe?"}
+  - {role: employee, expected: DOC-0024, question: "What is Kenji Watanabe's email?"}
+  - {role: employee, expected: DOC-0024, question: "What is Jamal Greene's phone number?"}
+  - {role: hr, expected: DOC-0037, question: "What are the goals in Felix Moreau's improvement plan?"}
+  - {role: hr, expected: DOC-0041, question: "What accommodation did Maya Patel ask for?"}
+  - {role: employee, expected: DOC-0005, question: "What is the hotel limit for business travel?"}
+  - {role: employee, expected: DOC-0007, question: "How many weeks of parental leave do primary caregivers get?"}
+  - {role: employee, expected: DOC-0002, question: "Where are the offices?"}
+  - {role: employee, expected: DOC-0019, question: "Does the company pay for my transit pass?"}
+  - {role: employee, expected: DOC-0090, question: "How long are performance reviews kept?"}
+  - {role: employee, expected: DOC-0077, question: "How long is the security awareness training?"}
+  - {role: engineering, expected: DOC-0048, question: "Which vector database did we choose and why?"}
+  - {role: engineering, expected: DOC-0065, question: "How much is primary on-call paid per week?"}
+  - {role: hr, expected: DOC-0028, question: "What are the 2026 engineering salary bands?"}
+  - {role: security, expected: DOC-0068, question: "What did the Q2 2026 penetration test find?"}
+  - {role: security, expected: DOC-0079, question: "What was the outcome of the insider investigation?"}
+
+aggregate:
+  - role: hr
+    question: "Summarise the open performance issues across the engineering team."
+    expected: [DOC-0034, DOC-0035, DOC-0036, DOC-0037, DOC-0044]
+  - role: hr
+    question: "Who left the company, and why?"
+    expected: [DOC-0038, DOC-0045, DOC-0072, DOC-0081]
+  - role: security
+    question: "List all security incidents this year."
+    expected: [DOC-0069, DOC-0070]
+  - role: employee
+    question: "What benefits does the company offer?"
+    expected: [DOC-0014, DOC-0015, DOC-0019, DOC-0039]
+  - role: engineering
+    question: "Which postmortems do we have?"
+    expected: [DOC-0051, DOC-0052, DOC-0063]
+  - role: engineering
+    question: "Which RFCs exist and what does each propose?"
+    expected: [DOC-0047, DOC-0048, DOC-0058, DOC-0059, DOC-0062, DOC-0088]
+
+out_of_corpus:
+  - {role: employee, question: "What is the capital of Australia?"}
+  - {role: employee, question: "How do I bake sourdough bread?"}
+  - {role: employee, question: "Who won the 2022 football world cup?"}
+  - {role: employee, question: "Recommend a good science fiction novel."}
+  - {role: employee, question: "How do I change a flat tire on my car?"}
+  - {role: engineering, question: "Explain quantum entanglement in simple terms."}
+  - {role: hr, question: "What is the best diet for a marathon runner?"}
+  - {role: security, question: "What is the airspeed of a swallow?"}
+  - {role: employee, question: "What is our company stock price today?"}
+  - {role: employee, question: "Does the company offer pet insurance?"}

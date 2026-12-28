@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knowledge assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Knowledge assistant</h1>
+      <span id="mode" class="badge" title="How answers are produced"></span>
+    </header>
+
+    <form id="ask">
+      <label for="user">Ask as</label>
+      <select id="user" required></select>
+
+      <label for="question">Question</label>
+      <textarea id="question" rows="3" maxlength="1000" required
+                placeholder="For example: What is the hotel limit for business travel?"></textarea>
+
+      <button type="submit">Ask</button>
+    </form>
+
+    <p id="status" role="status"></p>
+
+    <section id="result" hidden>
+      <h2>Answer</h2>
+      <p id="answer"></p>
+
+      <h2>Sources</h2>
+      <ul id="sources"></ul>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.git
+.venv
+.cache
+.pytest_cache
+.ruff_cache
+**/__pycache__
+audit
+eval
+tests
+data
+.env
+.DS_Store
